@@ -24,11 +24,11 @@ search_url = "https://bizfileonline.sos.ca.gov/api/Records/businesssearch"
 detail_url_template = "https://bizfileonline.sos.ca.gov/api/FilingDetail/business/{}/false"
 
 # Updated token
-auth_token = "eyJraWQiOiJFMlZPcEN4WTJiM1NLRGFEbi1GUktrT2Z5Q3lSWW5ZVU8tOVgtcE84RE9VIiwiYWxnIjoiUlMyNTYifQ.eyJ2ZXIiOjEsImp0aSI6IkFALjk4RVhBdDUzQkdkZHZxX2FmQXlNcmpRbUotV012SWVfVGhVU2piZjMzZHMiLCJpc3MiOiJodHRwczovL2lkbS5zb3MuY2EuZ292L29hdXRoMi9kZWZhdWx0IiwiYXVkIjoiYXBpOi8vZGVmYXVsdCIsImlhdCI6MTc2MzA3NzQwNywiZXhwIjoxNzYzMDgxMDA3LCJjaWQiOiIwb2Fjc3phNzEwb1dRWTFtZDR4NiIsInVpZCI6IjAwdXN1Zmxqcmc2bm54MEhDNHg3Iiwic2NwIjpbIm9wZW5pZCJdLCJhdXRoX3RpbWUiOjE3NjMwNzc0MDYsInN1YiI6InNoaXZhbXNzaW5nOTZAZ21haWwuY29tIn0.gMpeKV8-bG1JyIntXh81A_W0yjodwFUrr_KA8Na4SMC3dv8R3QET-K07Y5Q45BBH4bR53hhQUNTCGwZsEcfw4BVui4rDcIgC27JJ4h7Tm-1H5gIckHBGOEteFtT78XkZXD52I26HxhN2LL3FK5L6h-1707bJKTjjvJ0mCYKzrM9xN255-GhqU13tDNXA4cP903sSd7cf12n7r3_rT7y-G1tihuEQ_UH_M2oUnEFUhylMfscJDc4WtJ7M6WnztL0s5lmUa5EsYrVXMU-3IoLRTfaDQ3LSCva26u7rAei-BVP9yovn2ogBQgc610UD5lobQXQjakjLjNRRLWhs8f9lhw"
+auth_token = "eyJraWQiOiJFMlZPcEN4WTJiM1NLRGFEbi1GUktrT2Z5Q3lSWW5ZVU8tOVgtcE84RE9VIiwiYWxnIjoiUlMyNTYifQ.eyJ2ZXIiOjEsImp0aSI6IkFULkpJemhPekt1eW1LYTRJcHV3UHlMMm1GT1lPUkpUQXVDbEFZWUh4eEM0T0UiLCJpc3MiOiJodHRwczovL2lkbS5zb3MuY2EuZ292L29hdXRoMi9kZWZhdWx0IiwiYXVkIjoiYXBpOi8vZGVmYXVsdCIsImlhdCI6MTc2NDAzNTY1NSwiZXhwIjoxNzY0MDM5MjU1LCJjaWQiOiIwb2Fjc3phNzEwb1dRWTFtZDR4NiIsInVpZCI6IjAwdXN1Zmxqcmc2bm54MEhDNHg3Iiwic2NwIjpbIm9wZW5pZCJdLCJhdXRoX3RpbWUiOjE3NjQwMzMyMjUsInN1YiI6InNoaXZhbXNzaW5nOTZAZ21haWwuY29tIn0.cocyHzZVulsnra0mJa_NFWRFKYkhDct1lBe_u7e8bFed0IKtTsgKAALlABdLhnxTBV6GfYtIrSsud6P2PKg7Om-OmV_na5-VSVAHv6xp1S5WhaNTMDkM2Npe0pOsYP7WNZmBqHwwFNsGwfPEfvxdUEUZSa_1d4kb693eBGPmUm5lg8G_tEhobyX_DTnxemw5lDMW7KZBm7BPtWrDRj8gpecQoqwQYBccXCymSzRk1cfWlGFFgvQRsd5WjBPvngo_UPRgQmbyA48wB6hDApgcR9V5nhBlMRih0r4_BX0YvxsMMrEXpMqvhHySKuwIqfMpTHWCDaO2b7qiW13Oar8zag"
 
 # Cookies from browser - IMPORTANT: These are session-specific and expire
 # Update these by copying the Cookie header from browser Network tab
-browser_cookies = "visid_incap_2857225=wT0ZCqWEQS20gvQHV4Ncbw0xomgAAAAAQUIPAAAAAADB6UhTs6KUkEu0YFUIFXtW; visid_incap_992756=8AoQZZkRQo2mA5Yrnc4KLroyomgAAAAAQUIPAAAAAAA9xae9DhUhtDv7QBmHD3D1; _ga_4PN0044LRV=GS2.1.s1755561599$o1$g1$t1755563356$j60$l0$h0; _ga_HJBXJ6E4E0=GS2.1.s1755899626$o3$g1$t1755899670$j16$l0$h0; _ga_2RE0XT2L0F=GS2.1.s1756323476$o1$g1$t1756323698$j1$l0$h0; _ga_75V2BNQ3DR=GS2.1.s1756332862$o2$g1$t1756332862$j60$l0$h0; _ga_DF674HWF28=GS2.1.s1757616373$o1$g1$t1757616521$j60$l0$h0; _ga_G17MN7HXHK=GS2.1.s1757616540$o1$g0$t1757616542$j58$l0$h0; visid_incap_2299457=EJIBssNwSDCD34xMDTArBbrm0WgAAAAAQUIPAAAAAAATrj2Q0E7Ct0Ygod7Fndq2; _ga_7M1ZZPXDBL=GS2.1.s1758595098$o3$g1$t1758595131$j27$l0$h0; _ga_CXDCWN357W=GS2.1.s1758906420$o1$g1$t1758906450$j30$l0$h0; _ga_ZTZK04QGW2=GS2.1.s1758908794$o2$g1$t1758908794$j60$l0$h0; _hjSessionUser_1388900=eyJpZCI6ImQyZmU2NjA1LTg0OTItNTQ5Mi1iMGJmLTlhZGY1N2ZkMGY2ZCIsImNyZWF0ZWQiOjE3NTkxNzE4Nzg4MDUsImV4aXN0aW5nIjp0cnVlfQ==; _ga_MSJG9B0DQE=GS2.1.s1761962599$o4$g1$t1761963476$j38$l0$h0; nmstat=c511e09e-acc1-5edb-d337-1e4ec10fef88; __utmz=158387685.1761963577.2.2.utmcsr=reservecalifornia.com|utmccn=(referral)|utmcmd=referral|utmcct=/; _ga_NQRMQVQ7T5=GS2.1.s1761963576$o1$g1$t1761963730$j60$l0$h0; ABTasty=uid=xetpfvqgr3mn54ns&fst=1762232950017&pst=-1&cst=1762232950017&ns=1&pvt=1&pvis=1&th=; _ga_006F1FGTXR=GS2.1.s1762232950$o2$g0$t1762232963$j47$l0$h0; _ga_WLDEF7NZZ2=GS2.1.s1762296720$o2$g0$t1762296720$j60$l0$h0; _ga_69TD0KNT0F=GS2.1.s1762296720$o10$g1$t1762296720$j60$l0$h0; _ga_PXR8P55JR4=GS2.1.s1762296720$o2$g0$t1762296720$j60$l0$h0; _ga_VDDSW2MN2F=GS2.1.s1762296720$o2$g0$t1762296720$j60$l0$h0; __utma=158387685.1412306014.1753992556.1761963577.1762898616.3; _ga=GA1.2.1412306014.1753992556; calosba._km_id-2d9f94aea6f8103bdd0b3447fc8546d2d=Aanlg81HTKV9KRhVKXl3zjNjN2P7NtQh; calosba._km_user_name-2d9f94aea6f8103bdd0b3447fc8546d2d=; calosba._km_lead_collection-2d9f94aea6f8103bdd0b3447fc8546d2d=false; _ga_2KMN5NQW5J=GS2.1.s1762898614$o1$g1$t1762899398$j1$l0$h0; ASP.NET_SessionId=uyu3qd2oo0lficawk4tjugo2; nlbi_2299457=fmuNX9qcP0D4l2thyPrJvAAAAACkSrWqv0+9KiezkU8w/sTD; nlbi_2857225=fn80BDwjTBO0DF635Oz8RAAAAAARlyV7UNhLwA7IVVUu9+W1; incap_ses_363_2857225=7Vd2JpMzvj/REb9gn6IJBZ5GFmkAAAAAnkcLH2KyycT47lnnjozYHg==; incap_ses_363_2299457=5/8yHusG7jp0NL9gn6IJBadGFmkAAAAAwP4i81MiRMS1tkLQTCgaNQ==; incap_ses_413_2299457=EnC+CRiQEk7e0540WUW7BUpKFmkAAAAAjSzkTBkhZRCADQw6GVlJVA==; incap_ses_413_2857225=m6OGX8C50k8k56A0WUW7BfZKFmkAAAAAzw9qzJy54XXBTW/cgWlPVw==; incap_ses_341_2299457=r4HyCkrhHTEpZ5PkwXm7BA9eFmkAAAAAdCguNQAJzbj8WWeqlepZTA==; incap_ses_396_2299457=kEXCFkDZVE9Ubt1F8N9+BY1iFmkAAAAAoxe3M9FqOMUkc58vi/5T3w==; incap_ses_396_2857225=8ow4In/kZC6Qb91F8N9+BY5iFmkAAAAAKBXl1U5oKItMKLUfeffR2Q==; incap_ses_414_2299457=QwDKDYPGTBda0y7c19K+BYpjFmkAAAAA46OKm/0NUI4/+dLoydcw6w==; incap_ses_362_2299457=P5WDN8FWAFs6AHBiJRUGBUZmFmkAAAAA6zPNzxUA3v7cPlr8V36Qig==; incap_ses_605_2857225=SKnbOtK+vhQe2vnSVGRlCJNnFmkAAAAAtGCQ5FxOFmg70TeY9yxyIw==; incap_ses_605_2299457=n2+HC0BV60Jd2/nSVGRlCJNnFmkAAAAAfnxHFVifJqF2mjyikM769A==; incap_ses_397_2299457=/5f9SbTZcialx//sbm2CBeRrFmkAAAAAwmxyvPtWSZAzQdFWk+6DxQ==; reese84=3:3xvzxUha3Nf4ppgoIhLEzA==:eZYgkiDwWWzdEK7/iSCSir7HMSl79Cmelp/TAOY+9LTi6Bg21FRQr585qph5+VF9KHZjg9D8kI9k4/2r2gAUF/rvwnyYa19fshnlTYRzhIHB/AyYyjfIjQ7oJnQ22CBhoZLSvuInW8uB/8z2st+rn2Q3qigqetbTFA5PXstQEHXKhcrWD/GawPXsKf5tnjKoxeGlo8n/PMbUQh0U8A16EGj5QoBtXxk6ryWykw8klifIYqXO3Man8MNK0DxrSU8rytRqG97YKIxF8wfyeTGQRvPq6PYuEPD5quZXVnlqehR5zF73k517scQdgG5ecnjS8vY9Gdi6ZwSyydcKjOugxEgRd9/j1mO7uaBJg9eaBZyci4VQQyOF2ZTeC6PYLHmJvpCq3yGWowzCZPnp+HZeXRZyRhNPrFTxlx2Tu0FoJ4pwsu6XCYnEsc8lNb1HWgSDLCMzJauOnhdhBRNfrjo4r6B9SEYknYypiX0OlJqZqQg=:bKhj0AQo1UhqVdgyrQu8D83N1qwfpfghLyBVjwShu6A=; incap_ses_397_2857225=RvwAA21ITAjDx//sbm2CBeRrFmkAAAAAlqVlQoHuMp7j0hFLQZA8nA==; okta-oauth-redirect-params={%22responseType%22:%22code%22%2C%22state%22:%228QiDl3vvMApEAuGfctDSX4OkWq8CzNUWV8nwd5N0ARYaUOV0V1wo1IoCfMosxrsq%22%2C%22nonce%22:%22h89vyYJAS1ReEP9h03hl1PNwVQedsM0I5Z0y2peqrOkd2RlxunjhbYkU2yNXiHBh%22%2C%22scopes%22:[%22openid%22]%2C%22clientId%22:%220oacsza710oWQY1md4x6%22%2C%22urls%22:{%22issuer%22:%22https://idm.sos.ca.gov/oauth2/default%22%2C%22authorizeUrl%22:%22https://idm.sos.ca.gov/oauth2/default/v1/authorize%22%2C%22tokenUrl%22:%22https://idm.sos.ca.gov/oauth2/default/v1/token%22%2C%22revokeUrl%22:%22https://idm.sos.ca.gov/oauth2/default/v1/revoke%22%2C%22logoutUrl%22:%22https://idm.sos.ca.gov/oauth2/default/v1/logout%22}%2C%22ignoreSignature%22:false}; okta-oauth-nonce=h89vyYJAS1ReEP9h03hl1PNwVQedsM0I5Z0y2peqrOkd2RlxunjhbYkU2yNXiHBh; okta-oauth-state=8QiDl3vvMApEAuGfctDSX4OkWq8CzNUWV8nwd5N0ARYaUOV0V1wo1IoCfMosxrsq; nlbi_2299457_2147483392=1373Tn0W8zbd0yIdyPrJvAAAAABqxJ2iqACg8qhpymClhzQw"
+browser_cookies = "visid_incap_2857225=wT0ZCqWEQS20gvQHV4Ncbw0xomgAAAAAQUIPAAAAAADB6UhTs6KUkEu0YFUIFXtW; visid_incap_992756=8AoQZZkRQo2mA5Yrnc4KLroyomgAAAAAQUIPAAAAAAA9xae9DhUhtDv7QBmHD3D1; _ga_4PN0044LRV=GS2.1.s1755561599$o1$g1$t1755563356$j60$l0$h0; _ga_2RE0XT2L0F=GS2.1.s1756323476$o1$g1$t1756323698$j1$l0$h0; _ga_75V2BNQ3DR=GS2.1.s1756332862$o2$g1$t1756332862$j60$l0$h0; _ga_DF674HWF28=GS2.1.s1757616373$o1$g1$t1757616521$j60$l0$h0; _ga_G17MN7HXHK=GS2.1.s1757616540$o1$g0$t1757616542$j58$l0$h0; visid_incap_2299457=EJIBssNwSDCD34xMDTArBbrm0WgAAAAAQUIPAAAAAAATrj2Q0E7Ct0Ygod7Fndq2; _ga_7M1ZZPXDBL=GS2.1.s1758595098$o3$g1$t1758595131$j27$l0$h0; _ga_CXDCWN357W=GS2.1.s1758906420$o1$g1$t1758906450$j30$l0$h0; _ga_ZTZK04QGW2=GS2.1.s1758908794$o2$g1$t1758908794$j60$l0$h0; _hjSessionUser_1388900=eyJpZCI6ImQyZmU2NjA1LTg0OTItNTQ5Mi1iMGJmLTlhZGY1N2ZkMGY2ZCIsImNyZWF0ZWQiOjE3NTkxNzE4Nzg4MDUsImV4aXN0aW5nIjp0cnVlfQ==; nmstat=c511e09e-acc1-5edb-d337-1e4ec10fef88; _ga_NQRMQVQ7T5=GS2.1.s1761963576$o1$g1$t1761963730$j60$l0$h0; ABTasty=uid=xetpfvqgr3mn54ns&fst=1762232950017&pst=-1&cst=1762232950017&ns=1&pvt=1&pvis=1&th=; _ga_006F1FGTXR=GS2.1.s1762232950$o2$g0$t1762232963$j47$l0$h0; _ga_WLDEF7NZZ2=GS2.1.s1762296720$o2$g0$t1762296720$j60$l0$h0; _ga_PXR8P55JR4=GS2.1.s1762296720$o2$g0$t1762296720$j60$l0$h0; _ga_VDDSW2MN2F=GS2.1.s1762296720$o2$g0$t1762296720$j60$l0$h0; calosba._km_id-2d9f94aea6f8103bdd0b3447fc8546d2d=Aanlg81HTKV9KRhVKXl3zjNjN2P7NtQh; calosba._km_user_name-2d9f94aea6f8103bdd0b3447fc8546d2d=; calosba._km_lead_collection-2d9f94aea6f8103bdd0b3447fc8546d2d=false; _ga_2KMN5NQW5J=GS2.1.s1762898614$o1$g1$t1762899398$j1$l0$h0; _abck=D534123518DA6637707232207FD09329~0~YAAQnfTVFxJMz5qaAQAAeXH2og5vHJF5TFtZW2gt2rt9NQz4eALBp1YY6SpUQDCmMq0B67ZFRh0RIDTGnAF+2s9PqPfVhymGgsF5foV589WFamV1h+HwyASyja0/u3dI4R0z1Atj6/mKGIV9WhuNu6bo6bLzmPM0KD8AGiSZ6dr/HG+IKjDCMgH7vkuoG3E2U13A1jSt5mi/rwwlbKTssGPZOSfkKmol3j75BqnkneuHpUt4015kN8c77cYolImL1GjHFpXaDA0ER3CMSB7WrE+O4DqE8XMbvTCZnRZ2jgvmThC01E4rCl+iOOIFF7bfOYu+bB5WnsV/uiHG5ZTL1pMhB/5dXvf0SoiG67sWecMZF34kYXYdWWHGLM555Cj4/fuq3TImUGJsrtNvBuMeSHBRvqfxufmt9HzLfagtUjYP8ET+39CjtWlGDm+Pb3zcYQ1Wqypv508mh4pJqphRmt26XBCXoRdf9h8xqnVvn5dchtE/E9ZcY6cdLWA0o0y6D/GXe/eTCRw/KDZsptc9TkRTakBu2Zu990KR81hwVoNlNmR5RqhH88OoF9xBSn1mggAM6YkkWWlSQk24SWkbdAZHsWYis1EPjFcSzGKfZCSFFHaaC0Rqlo4BklTm~-1~-1~-1~AAQAAAAE%2f%2f%2f%2f%2f51YlMssOpf%2fM7yN9WOgD+GjUqNDSCxmuytCvTXBpRzNoa4mFh4f7otSWIRcM7Sla8gC82Nhyle%2fICO9M4hBuqoYzQUeBLmKyisI~-1; __utma=158387685.1412306014.1753992556.1762898616.1763670889.4; __utmz=158387685.1763670889.4.3.utmcsr=google|utmccn=(organic)|utmcmd=organic|utmctr=(not%20provided); _ga_YRYY5W85Y5=GS2.1.s1763671245$o1$g0$t1763671248$j57$l0$h0; _ga_MSJG9B0DQE=GS2.1.s1763671667$o5$g0$t1763671667$j60$l0$h0; _ga_1W465E5H9H=GS2.1.s1763675890$o2$g0$t1763675890$j60$l0$h0; _ga=GA1.1.1412306014.1753992556; _ga_HJBXJ6E4E0=GS2.1.s1763749062$o5$g1$t1763749254$j27$l0$h0; _ga_69TD0KNT0F=GS2.1.s1763749063$o12$g1$t1763749254$j27$l0$h0; nlbi_2299457=xp/+K+KgvXU7jI3gyPrJvAAAAABmhRRvQM5AwaEasV+WSCk6; ASP.NET_SessionId=bqfswud2ar4togpwjtf1yp5g; nlbi_2857225=tfEYH/lOnUc4kjll5Oz8RAAAAADo74te/I6HoG0z82jRqu+/; reese84=3:1I3FXo3vDVi4BFadRwY2BA==:A2IMhrARl3UlYiChNrmu+0sWG9OINNDYJcs4QfvViceVAdzPfX+ATYXsXLuOURA1f4kUUl+Pfj/dPO+4GBiu/jAfBhY2TlZhFkyKlhLr+TwVCWsx87iqbz5gmdjfLXot5JkItkvSzaRWSbIt9JdyEzBJTaIpj4O2JQIWSHERsnXDGHohcOMM+LNfqpjFril81MfBhPLX18W06PGbEwXgdh25zu2y8XyK0D2aVDWtSCp0Aamw8WGlxKkN/S02RGLDxoqRR1SGR/j0mlQclcHQd1MfGKjcCbtD5ZFnk3ek3e8riPYuEoTN9O6P+uuISZY2DS+NuYSDK31W4ljH+mAykikJDKFtNIWITPZL9G9/i8RJblOCuqf5n6nLsQJ4THJ7Sv/HOJbAMVZXqoQZRIX1XkcXhI/SJ1bLaazQ4LZmBcimEf1+uQmM+eD/B8rUeK0MQ4mJlqAhRxmHdcTDxvnTrjm2Y9qV9oc2y7PVOesgrUA=:RZC26cotHhw8gUWGLRL+GEJvSMOdQWVUR4Pdplr7iNI=; incap_ses_605_2857225=q8U3Tegv02v96vW4W2RlCA8LJWkAAAAALFMGslNrQ4MdtqyLg7RmzQ==; incap_ses_605_2299457=onYxNBTYkWBB7vW4W2RlCBALJWkAAAAAXOwEUDGhAy5J6U4G6Oo/gA==; okta-oauth-redirect-params={%22responseType%22:%22code%22%2C%22state%22:%22VWUhT3F06H1VXLzL6PSlEU6sBxLo055RzcEEVarAI3QAEt69J8Sa5tjA63RvZyKt%22%2C%22nonce%22:%22k4jyZg2D88XW0QjaXGRLYVhoU9FNMDVEsw1R62wsDU8gaI8KvHwwrruauoJ3rxBD%22%2C%22scopes%22:[%22openid%22]%2C%22clientId%22:%220oacsza710oWQY1md4x6%22%2C%22urls%22:{%22issuer%22:%22https://idm.sos.ca.gov/oauth2/default%22%2C%22authorizeUrl%22:%22https://idm.sos.ca.gov/oauth2/default/v1/authorize%22%2C%22userinfoUrl%22:%22https://idm.sos.ca.gov/oauth2/default/v1/userinfo%22%2C%22tokenUrl%22:%22https://idm.sos.ca.gov/oauth2/default/v1/token%22%2C%22revokeUrl%22:%22https://idm.sos.ca.gov/oauth2/default/v1/revoke%22%2C%22logoutUrl%22:%22https://idm.sos.ca.gov/oauth2/default/v1/logout%22}%2C%22ignoreSignature%22:false}; okta-oauth-nonce=k4jyZg2D88XW0QjaXGRLYVhoU9FNMDVEsw1R62wsDU8gaI8KvHwwrruauoJ3rxBD; okta-oauth-state=VWUhT3F06H1VXLzL6PSlEU6sBxLo055RzcEEVarAI3QAEt69J8Sa5tjA63RvZyKt; nlbi_2299457_2147483392=ZSdofn3rQX6/wP5lyPrJvAAAAAA92/EzOVVyQb+DYTtl9IC6"
 
 # Parse cookies into dict
 def parse_cookies(cookie_string):
@@ -50,6 +50,26 @@ session.cookies.update(cookies_dict)
 # Global variables for credential management
 auth_failed = False  # Flag to track if we need new credentials
 
+def check_token_expiration(token):
+    """Check if JWT token is expired or will expire soon"""
+    try:
+        parts = token.split('.')
+        if len(parts) != 3:
+            return None, None
+        payload = parts[1]
+        payload += '=' * (4 - len(payload) % 4)
+        decoded = base64.urlsafe_b64decode(payload)
+        token_data = json.loads(decoded)
+        exp_timestamp = token_data.get('exp')
+        if exp_timestamp:
+            exp_datetime = datetime.fromtimestamp(exp_timestamp)
+            now = datetime.now()
+            time_until_expiry = (exp_datetime - now).total_seconds()
+            return exp_datetime, time_until_expiry
+    except Exception:
+        pass
+    return None, None
+
 def update_credentials(new_token=None, new_cookies=None):
     """Update authentication token and/or cookies"""
     global auth_token, browser_cookies, cookies_dict, headers, session
@@ -66,103 +86,50 @@ def update_credentials(new_token=None, new_cookies=None):
         session.cookies.update(cookies_dict)
         print(f"  Cookies updated")
 
-def test_credentials(test_token=None, test_cookies=None):
-    """Test if provided credentials work by making a test API call"""
-    # Create a temporary session for testing
-    test_session = requests.Session()
-    
-    # Parse and set test cookies if provided
-    if test_cookies:
-        test_cookies_dict = parse_cookies(test_cookies)
-        test_session.cookies.update(test_cookies_dict)
-    
-    # Create test headers
-    test_headers = headers.copy()
-    if test_token:
-        test_headers["Authorization"] = test_token
-    
-    # Make a simple test request (search for a common term)
-    test_payload = base_search_payload.copy()
-    test_payload["SEARCH_VALUE"] = "TEST"
-    test_payload["SEARCH_FILTER_TYPE_ID"] = "1"
-    
-    try:
-        response = test_session.post(search_url, json=test_payload, headers=test_headers, timeout=10)
-        
-        # Check if response is valid JSON (not HTML/Incapsula)
-        if response.status_code == 200:
-            content_type = response.headers.get('Content-Type', '').lower()
-            response_text_lower = response.text.strip().lower()
-            
-            if 'text/html' in content_type or response_text_lower.startswith('<html') or 'incapsula' in response_text_lower:
-                return False, "Received HTML/Incapsula challenge page"
-            
-            try:
-                data = response.json()
-                # If we get JSON (even if empty), credentials are working
-                return True, "Credentials validated successfully"
-            except json.JSONDecodeError:
-                return False, "Invalid JSON response"
-        elif response.status_code == 401:
-            return False, "401 Unauthorized - Invalid credentials"
-        else:
-            return False, f"HTTP {response.status_code}"
-    except Exception as e:
-        return False, f"Test failed: {str(e)[:100]}"
-
 def prompt_for_new_credentials():
-    """Prompt user to provide new token and/or cookies - keeps asking until valid credentials are provided"""
+    """Prompt user to provide new token and/or cookies"""
     global auth_failed
     
-    while True:
+    print()
+    print("=" * 80)
+    print("AUTHENTICATION FAILED - CREDENTIALS NEEDED")
+    print("=" * 80)
+    print()
+    print("The API request failed due to expired or invalid credentials.")
+    print("Please provide new credentials from your browser:")
+    print()
+    print("1. Open browser Network tab")
+    print("2. Make a request to the API")
+    print("3. Copy the Authorization header value (the JWT token)")
+    print("4. Copy the Cookie header value")
+    print()
+    
+    new_token = input("Enter new Authorization token (or press Enter to skip): ").strip()
+    new_cookies = input("Enter new Cookie string (or press Enter to skip): ").strip()
+    
+    if new_token or new_cookies:
+        update_credentials(new_token if new_token else None, new_cookies if new_cookies else None)
+        auth_failed = False
         print()
-        print("=" * 80)
-        print("AUTHENTICATION FAILED - CREDENTIALS NEEDED")
-        print("=" * 80)
+        print("Credentials updated. Retrying failed requests...")
         print()
-        print("The API request failed due to expired or invalid credentials.")
-        print("Please provide new credentials from your browser:")
+        return True
+    else:
         print()
-        print("1. Open browser Network tab")
-        print("2. Make a request to the API")
-        print("3. Copy the Authorization header value (the JWT token)")
-        print("4. Copy the Cookie header value")
-        print()
-        print("(Press Ctrl+C to exit if you want to update the script manually)")
-        print()
-        
-        new_token = input("Enter new Authorization token (or press Enter to skip): ").strip()
-        new_cookies = input("Enter new Cookie string (or press Enter to skip): ").strip()
-        
-        if not new_token and not new_cookies:
-            print()
-            print("No credentials provided.")
-            response = input("Exit and update script manually? (y/n): ").strip().lower()
-            if response == 'y':
-                print()
-                print("Exiting. Please update the script with new credentials and restart.")
-                return False
-            else:
-                continue  # Ask again
-        
-        # Test the credentials before accepting them
-        print()
-        print("Testing credentials...")
-        is_valid, message = test_credentials(new_token if new_token else None, new_cookies if new_cookies else None)
-        
-        if is_valid:
-            # Credentials are valid, update them
-            update_credentials(new_token if new_token else None, new_cookies if new_cookies else None)
-            auth_failed = False
-            print(f"SUCCESS: {message}")
-            print()
-            print("Credentials validated and updated. Continuing...")
-            print()
-            return True
-        else:
-            print(f"FAILED: Credentials test failed: {message}")
-            print("Please provide correct credentials.")
-            # Continue loop to ask again
+        print("No credentials provided. Please update the script manually and restart.")
+        return False
+
+# Check token expiration at startup
+exp_datetime, time_until_expiry = check_token_expiration(auth_token)
+if exp_datetime:
+    if time_until_expiry <= 0:
+        print("WARNING: Auth token is EXPIRED! Please update it before running.")
+        print(f"   Token expired at: {exp_datetime}")
+    elif time_until_expiry < 300:
+        print(f"WARNING: Auth token expires in {time_until_expiry/60:.1f} minutes!")
+        print(f"   Token expires at: {exp_datetime}")
+    else:
+        print(f"Token valid until: {exp_datetime} ({time_until_expiry/3600:.1f} hours remaining)")
 
 headers = {
     "Content-Type": "application/json",
@@ -564,6 +531,7 @@ def process_company_row_no_special_chars(row, row_index, legal_name, phy_zip):
             result['matched_record_id'] = record_id
             result['matched_title'] = matched_title
             result['match_similarity'] = f"{similarity:.2f}%"
+            result['similarity'] = similarity
             result['principal_zip'] = principal_zip
             result['statement_due_date'] = statement_due_date
             
@@ -706,6 +674,7 @@ def process_company_row_with_special_chars(row, row_index, legal_name, phy_zip):
             result['matched_record_id'] = record_id
             result['matched_title'] = matched_title
             result['match_similarity'] = f"{similarity:.2f}%"
+            result['similarity'] = similarity
             result['principal_zip'] = principal_zip
             result['statement_due_date'] = statement_due_date
             

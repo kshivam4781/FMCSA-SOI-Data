@@ -23,8 +23,11 @@ from difflib import SequenceMatcher
 search_url = "https://bizfileonline.sos.ca.gov/api/Records/businesssearch"
 detail_url_template = "https://bizfileonline.sos.ca.gov/api/FilingDetail/business/{}/false"
 
+# Number of result rows per Excel chunk
+CHUNK_SIZE = 10000
+
 # Updated token
-auth_token = "eyJraWQiOiJFMlZPcEN4WTJiM1NLRGFEbi1GUktrT2Z5Q3lSWW5ZVU8tOVgtcE84RE9VIiwiYWxnIjoiUlMyNTYifQ.eyJ2ZXIiOjEsImp0aSI6IkFALjk4RVhBdDUzQkdkZHZxX2FmQXlNcmpRbUotV012SWVfVGhVU2piZjMzZHMiLCJpc3MiOiJodHRwczovL2lkbS5zb3MuY2EuZ292L29hdXRoMi9kZWZhdWx0IiwiYXVkIjoiYXBpOi8vZGVmYXVsdCIsImlhdCI6MTc2MzA3NzQwNywiZXhwIjoxNzYzMDgxMDA3LCJjaWQiOiIwb2Fjc3phNzEwb1dRWTFtZDR4NiIsInVpZCI6IjAwdXN1Zmxqcmc2bm54MEhDNHg3Iiwic2NwIjpbIm9wZW5pZCJdLCJhdXRoX3RpbWUiOjE3NjMwNzc0MDYsInN1YiI6InNoaXZhbXNzaW5nOTZAZ21haWwuY29tIn0.gMpeKV8-bG1JyIntXh81A_W0yjodwFUrr_KA8Na4SMC3dv8R3QET-K07Y5Q45BBH4bR53hhQUNTCGwZsEcfw4BVui4rDcIgC27JJ4h7Tm-1H5gIckHBGOEteFtT78XkZXD52I26HxhN2LL3FK5L6h-1707bJKTjjvJ0mCYKzrM9xN255-GhqU13tDNXA4cP903sSd7cf12n7r3_rT7y-G1tihuEQ_UH_M2oUnEFUhylMfscJDc4WtJ7M6WnztL0s5lmUa5EsYrVXMU-3IoLRTfaDQ3LSCva26u7rAei-BVP9yovn2ogBQgc610UD5lobQXQjakjLjNRRLWhs8f9lhw"
+auth_token = "eyJraWQiOiJFMlZPcEN4WTJiM1NLRGFEbi1GUktrT2Z5Q3lSWW5ZVU8tOVgtcE84RE9VIiwiYWxnIjoiUlMyNTYifQ.eyJ2ZXIiOjEsImp0aSI6IkFULkpJemhPekt1eW1LYTRJcHV3UHlMMm1GT1lPUkpUQXVDbEFZWUh4eEM0T0UiLCJpc3MiOiJodHRwczovL2lkbS5zb3MuY2EuZ292L29hdXRoMi9kZWZhdWx0IiwiYXVkIjoiYXBpOi8vZGVmYXVsdCIsImlhdCI6MTc2NDAzNTY1NSwiZXhwIjoxNzY0MDM5MjU1LCJjaWQiOiIwb2Fjc3phNzEwb1dRWTFtZDR4NiIsInVpZCI6IjAwdXN1Zmxqcmc2bm54MEhDNHg3Iiwic2NwIjpbIm9wZW5pZCJdLCJhdXRoX3RpbWUiOjE3NjQwMzMyMjUsInN1YiI6InNoaXZhbXNzaW5nOTZAZ21haWwuY29tIn0.cocyHzZVulsnra0mJa_NFWRFKYkhDct1lBe_u7e8bFed0IKtTsgKAALlABdLhnxTBV6GfYtIrSsud6P2PKg7Om-OmV_na5-VSVAHv6xp1S5WhaNTMDkM2Npe0pOsYP7WNZmBqHwwFNsGwfPEfvxdUEUZSa_1d4kb693eBGPmUm5lg8G_tEhobyX_DTnxemw5lDMW7KZBm7BPtWrDRj8gpecQoqwQYBccXCymSzRk1cfWlGFFgvQRsd5WjBPvngo_UPRgQmbyA48wB6hDApgcR9V5nhBlMRih0r4_BX0YvxsMMrEXpMqvhHySKuwIqfMpTHWCDaO2b7qiW13Oar8zag"
 
 # Cookies from browser - IMPORTANT: These are session-specific and expire
 # Update these by copying the Cookie header from browser Network tab
@@ -50,6 +53,26 @@ session.cookies.update(cookies_dict)
 # Global variables for credential management
 auth_failed = False  # Flag to track if we need new credentials
 
+def check_token_expiration(token):
+    """Check if JWT token is expired or will expire soon"""
+    try:
+        parts = token.split('.')
+        if len(parts) != 3:
+            return None, None
+        payload = parts[1]
+        payload += '=' * (4 - len(payload) % 4)
+        decoded = base64.urlsafe_b64decode(payload)
+        token_data = json.loads(decoded)
+        exp_timestamp = token_data.get('exp')
+        if exp_timestamp:
+            exp_datetime = datetime.fromtimestamp(exp_timestamp)
+            now = datetime.now()
+            time_until_expiry = (exp_datetime - now).total_seconds()
+            return exp_datetime, time_until_expiry
+    except Exception:
+        pass
+    return None, None
+
 def update_credentials(new_token=None, new_cookies=None):
     """Update authentication token and/or cookies"""
     global auth_token, browser_cookies, cookies_dict, headers, session
@@ -66,103 +89,50 @@ def update_credentials(new_token=None, new_cookies=None):
         session.cookies.update(cookies_dict)
         print(f"  Cookies updated")
 
-def test_credentials(test_token=None, test_cookies=None):
-    """Test if provided credentials work by making a test API call"""
-    # Create a temporary session for testing
-    test_session = requests.Session()
-    
-    # Parse and set test cookies if provided
-    if test_cookies:
-        test_cookies_dict = parse_cookies(test_cookies)
-        test_session.cookies.update(test_cookies_dict)
-    
-    # Create test headers
-    test_headers = headers.copy()
-    if test_token:
-        test_headers["Authorization"] = test_token
-    
-    # Make a simple test request (search for a common term)
-    test_payload = base_search_payload.copy()
-    test_payload["SEARCH_VALUE"] = "TEST"
-    test_payload["SEARCH_FILTER_TYPE_ID"] = "1"
-    
-    try:
-        response = test_session.post(search_url, json=test_payload, headers=test_headers, timeout=10)
-        
-        # Check if response is valid JSON (not HTML/Incapsula)
-        if response.status_code == 200:
-            content_type = response.headers.get('Content-Type', '').lower()
-            response_text_lower = response.text.strip().lower()
-            
-            if 'text/html' in content_type or response_text_lower.startswith('<html') or 'incapsula' in response_text_lower:
-                return False, "Received HTML/Incapsula challenge page"
-            
-            try:
-                data = response.json()
-                # If we get JSON (even if empty), credentials are working
-                return True, "Credentials validated successfully"
-            except json.JSONDecodeError:
-                return False, "Invalid JSON response"
-        elif response.status_code == 401:
-            return False, "401 Unauthorized - Invalid credentials"
-        else:
-            return False, f"HTTP {response.status_code}"
-    except Exception as e:
-        return False, f"Test failed: {str(e)[:100]}"
-
 def prompt_for_new_credentials():
-    """Prompt user to provide new token and/or cookies - keeps asking until valid credentials are provided"""
+    """Prompt user to provide new token and/or cookies"""
     global auth_failed
     
-    while True:
+    print()
+    print("=" * 80)
+    print("AUTHENTICATION FAILED - CREDENTIALS NEEDED")
+    print("=" * 80)
+    print()
+    print("The API request failed due to expired or invalid credentials.")
+    print("Please provide new credentials from your browser:")
+    print()
+    print("1. Open browser Network tab")
+    print("2. Make a request to the API")
+    print("3. Copy the Authorization header value (the JWT token)")
+    print("4. Copy the Cookie header value")
+    print()
+    
+    new_token = input("Enter new Authorization token (or press Enter to skip): ").strip()
+    new_cookies = input("Enter new Cookie string (or press Enter to skip): ").strip()
+    
+    if new_token or new_cookies:
+        update_credentials(new_token if new_token else None, new_cookies if new_cookies else None)
+        auth_failed = False
         print()
-        print("=" * 80)
-        print("AUTHENTICATION FAILED - CREDENTIALS NEEDED")
-        print("=" * 80)
+        print("Credentials updated. Retrying failed requests...")
         print()
-        print("The API request failed due to expired or invalid credentials.")
-        print("Please provide new credentials from your browser:")
+        return True
+    else:
         print()
-        print("1. Open browser Network tab")
-        print("2. Make a request to the API")
-        print("3. Copy the Authorization header value (the JWT token)")
-        print("4. Copy the Cookie header value")
-        print()
-        print("(Press Ctrl+C to exit if you want to update the script manually)")
-        print()
-        
-        new_token = input("Enter new Authorization token (or press Enter to skip): ").strip()
-        new_cookies = input("Enter new Cookie string (or press Enter to skip): ").strip()
-        
-        if not new_token and not new_cookies:
-            print()
-            print("No credentials provided.")
-            response = input("Exit and update script manually? (y/n): ").strip().lower()
-            if response == 'y':
-                print()
-                print("Exiting. Please update the script with new credentials and restart.")
-                return False
-            else:
-                continue  # Ask again
-        
-        # Test the credentials before accepting them
-        print()
-        print("Testing credentials...")
-        is_valid, message = test_credentials(new_token if new_token else None, new_cookies if new_cookies else None)
-        
-        if is_valid:
-            # Credentials are valid, update them
-            update_credentials(new_token if new_token else None, new_cookies if new_cookies else None)
-            auth_failed = False
-            print(f"SUCCESS: {message}")
-            print()
-            print("Credentials validated and updated. Continuing...")
-            print()
-            return True
-        else:
-            print(f"FAILED: Credentials test failed: {message}")
-            print("Please provide correct credentials.")
-            # Continue loop to ask again
+        print("No credentials provided. Please update the script manually and restart.")
+        return False
+
+# Check token expiration at startup
+exp_datetime, time_until_expiry = check_token_expiration(auth_token)
+if exp_datetime:
+    if time_until_expiry <= 0:
+        print("WARNING: Auth token is EXPIRED! Please update it before running.")
+        print(f"   Token expired at: {exp_datetime}")
+    elif time_until_expiry < 300:
+        print(f"WARNING: Auth token expires in {time_until_expiry/60:.1f} minutes!")
+        print(f"   Token expires at: {exp_datetime}")
+    else:
+        print(f"Token valid until: {exp_datetime} ({time_until_expiry/3600:.1f} hours remaining)")
 
 headers = {
     "Content-Type": "application/json",
@@ -494,6 +464,33 @@ def create_base_result(row, row_index):
         'match_criteria': None  # e.g., "Highest fuzzy match", "Zip matched", etc.
     }
 
+def save_results_chunk(chunk_data, chunk_index, base_timestamp):
+    """Persist a chunk of results to an Excel file."""
+    if not chunk_data:
+        return
+    filename = f"ca_company_search_results_{base_timestamp}_part{chunk_index:03d}.xlsx"
+    print(f"  Saving chunk {chunk_index} with {len(chunk_data)} rows -> {filename}")
+    chunk_df = pd.DataFrame(chunk_data)
+    chunk_df.to_excel(filename, index=False, engine='openpyxl')
+
+def update_summary_stats(summary_stats, result_list):
+    """Update running summary counters based on a list of results."""
+    for result in result_list:
+        row_index = result.get('row_index')
+        if row_index is not None:
+            summary_stats["row_indices"].add(row_index)
+        summary_stats["total_results"] += 1
+        
+        status = (result.get('search_status') or '').upper()
+        if 'SKIPPED' in status:
+            summary_stats["skipped"] += 1
+        if result.get('search_status') == 'NOT_FOUND':
+            summary_stats["not_found"] += 1
+        if 'MATCHED' in status:
+            summary_stats["matched"] += 1
+        if result.get('zip_match'):
+            summary_stats["zip_matched"] += 1
+
 def process_company_row_no_special_chars(row, row_index, legal_name, phy_zip):
     """Process company row when legal_name has no special characters - handles multiple matches"""
     results = []
@@ -564,6 +561,7 @@ def process_company_row_no_special_chars(row, row_index, legal_name, phy_zip):
             result['matched_record_id'] = record_id
             result['matched_title'] = matched_title
             result['match_similarity'] = f"{similarity:.2f}%"
+            result['similarity'] = similarity
             result['principal_zip'] = principal_zip
             result['statement_due_date'] = statement_due_date
             
@@ -706,6 +704,7 @@ def process_company_row_with_special_chars(row, row_index, legal_name, phy_zip):
             result['matched_record_id'] = record_id
             result['matched_title'] = matched_title
             result['match_similarity'] = f"{similarity:.2f}%"
+            result['similarity'] = similarity
             result['principal_zip'] = principal_zip
             result['statement_due_date'] = statement_due_date
             
@@ -828,17 +827,36 @@ def main():
         print(f"Columns: {list(df.columns)}")
         print()
         
-        # Process each row
-        results = []
+        # Prepare chunking + summary
+        chunk_results = []
+        chunk_index = 1
+        chunks_written = 0
+        base_timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         start_time = time.time()
+        summary_stats = {
+            "row_indices": set(),
+            "total_results": 0,
+            "skipped": 0,
+            "not_found": 0,
+            "matched": 0,
+            "zip_matched": 0
+        }
         
         print("Processing companies...")
         print("=" * 80)
         
         for index, row in df.iterrows():
             result_list = process_company_row(row, index + 2)  # +2 because Excel rows start at 1, and we have header
-            # result_list is a list (may contain multiple matches for same company)
-            results.extend(result_list)
+            update_summary_stats(summary_stats, result_list)
+            chunk_results.extend(result_list)
+            
+            # Flush chunk(s) if we've accumulated enough rows
+            while len(chunk_results) >= CHUNK_SIZE:
+                chunk_to_save = chunk_results[:CHUNK_SIZE]
+                save_results_chunk(chunk_to_save, chunk_index, base_timestamp)
+                chunks_written += 1
+                chunk_index += 1
+                chunk_results = chunk_results[CHUNK_SIZE:]
             
             # Progress update
             if (index + 1) % 10 == 0:
@@ -850,15 +868,10 @@ def main():
         print("PROCESSING COMPLETE")
         print("=" * 80)
         
-        # Create results DataFrame
-        results_df = pd.DataFrame(results)
-        
-        # Save to Excel
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        output_file = f"ca_company_search_results_{timestamp}.xlsx"
-        
-        print(f"Saving results to: {output_file}")
-        results_df.to_excel(output_file, index=False, engine='openpyxl')
+        # Save any remaining rows (final chunk)
+        if chunk_results:
+            save_results_chunk(chunk_results, chunk_index, base_timestamp)
+            chunks_written += 1
         
         # Print summary
         print()
@@ -866,14 +879,12 @@ def main():
         print("SUMMARY")
         print("=" * 80)
         
-        # Count unique companies (by row_index)
-        unique_companies = len(set(r['row_index'] for r in results))
-        total_results = len(results)
-        
-        skipped = len([r for r in results if 'SKIPPED' in r.get('search_status', '')])
-        not_found = len([r for r in results if r.get('search_status') == 'NOT_FOUND'])
-        matched = len([r for r in results if 'MATCHED' in r.get('search_status', '')])
-        zip_matched = len([r for r in results if r.get('zip_match') == True])
+        unique_companies = len(summary_stats["row_indices"])
+        total_results = summary_stats["total_results"]
+        skipped = summary_stats["skipped"]
+        not_found = summary_stats["not_found"]
+        matched = summary_stats["matched"]
+        zip_matched = summary_stats["zip_matched"]
         
         print(f"Total unique companies processed: {unique_companies}")
         print(f"Total result rows (may have multiple matches per company): {total_results}")
@@ -882,8 +893,9 @@ def main():
         print(f"Matched: {matched}")
         print(f"Zip code matched: {zip_matched}")
         print(f"Zip code mismatch: {matched - zip_matched}")
+        print(f"Excel chunks written: {chunks_written}")
         print()
-        print(f"Results saved to: {output_file}")
+        print(f"Results saved with base name: ca_company_search_results_{base_timestamp}_partXXX.xlsx")
         print("=" * 80)
         
     except Exception as e:
